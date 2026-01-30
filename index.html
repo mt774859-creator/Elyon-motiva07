@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Funcional</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+    }
+    #response {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>IA Funcional</h2>
+    <input type="text" id="userInput" placeholder="Faça uma pergunta..." />
+    <br>
+    <button onclick="responder()">Perguntar</button>
+    <div id="response"></div>
+  </div>
+
+  <script>
+    function responder() {
+      const input = document.getElementById('userInput').value.toLowerCase();
+      const responseBox = document.getElementById('response');
+
+      if(!input) {
+        responseBox.textContent = "Digite algo para eu responder!";
+        return;
+      }
+
+      // Respostas simples pré-definidas
+      const respostas = {
+        "olá": "Olá! Como você está?",
+        "como você está?": "Estou ótimo, obrigado por perguntar!",
+        "qual seu nome?": "Eu sou uma IA funcional simples.",
+        "adeus": "Tchau! Até a próxima."
+      };
+
+      // Procurar resposta
+      let resposta = respostas[input] || "Desculpe, ainda não sei responder isso.";
+
+      responseBox.textContent = resposta;
+    }
+  </script>
+</body>
+</html>
